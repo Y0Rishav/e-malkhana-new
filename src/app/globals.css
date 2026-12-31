@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+:root {
+  --font-geist-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-geist-mono: ui-monospace, Consolas, monospace;
+  --gov-navy-950: #0f1f4b;
+  --gov-navy-900: #172554;
+  --gov-navy-800: #1e3a8a;
+  --gov-navy-700: #1d4ed8;
+  --gov-navy-50: #eff6ff;
+
+  --gov-saffron: #ff9933;
+  --gov-green: #138808;
+  --gov-gold: #b45309;
+
+  --gov-bg: #f4f6f9;
+  --gov-surface: #ffffff;
+  --gov-surface-alt: #f8fafc;
+  --gov-ink: #0f172a;
+  --gov-ink-muted: #475569;
+  --gov-border: #cbd5e1;
+  --gov-border-subtle: #e2e8f0;
+
+  --gov-danger: #b91c1c;
+  --gov-danger-bg: #fef2f2;
+  --gov-success: #15803d;
+  --gov-success-bg: #f0fdf4;
+  --gov-warning: #b45309;
+  --gov-warning-bg: #fffbeb;
+}
+
+@theme inline {
+  --color-background: var(--gov-bg);
+  --color-foreground: var(--gov-ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--gov-bg);
+  color: var(--gov-ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+/* GIGW High-Contrast Accessibility Mode */
+html.gov-high-contrast {
+  --gov-bg: #ffffff;
+  --gov-surface: #ffffff;
+  --gov-surface-alt: #f1f5f9;
+  --gov-ink: #020617;
+  --gov-ink-muted: #1e293b;
+  --gov-border: #334155;
+  --gov-border-subtle: #475569;
+}
+
+/* Visually hidden utility keeping focusable skip links accessible */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background: var(--gov-navy-900);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  outline: 3px solid var(--gov-saffron);
+  outline-offset: 2px;
+}
+
+/* Accessible focus ring across all interactive elements */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--gov-navy-800);
+  outline-offset: 2px;
+}
+
+/* Form best practices: only mark invalid after user interaction */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--gov-danger);
+}
+
+/* Native dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive accessible data table container */
+.gov-table-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--gov-border);
+  border-radius: 0.375rem;
+  background: var(--gov-surface);
+}
+
+.gov-table-region table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.gov-table-region thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #eff3f8;
+  color: var(--gov-navy-950);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 2px solid var(--gov-border);
+  white-space: nowrap;
+}
+
+.gov-table-region tbody td,
+.gov-table-region tbody th {
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--gov-border-subtle);
+  vertical-align: top;
+}
+
+.gov-table-region tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .gov-print-card {
+    border: 1px solid #334155 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
+
+/* Official Ceremonial Inauguration Curtains */
+.gov-curtain-velvet {
+  background-color: #3f060d;
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgba(168, 28, 46, 0.28) 0%, rgba(20, 3, 7, 0.72) 85%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0.65) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #270308 0px,
+      #4a0912 14px,
+      #6b101d 29px,
+      #520b15 44px,
+      #2e0409 58px,
+      #5f0e1a 74px,
+      #34050c 92px
+    );
+}
+
+.gov-curtain-valance {
+  background-color: #101d42;
+  background-image: linear-gradient(180deg, #172756 0%, #0b1636 100%);
+}
+
+@keyframes gov-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.8);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift, 32px), 95vh, 0) rotate(320deg) scale(1);
+  }
+}
+
+.gov-ceremony-petal {
+  animation: gov-petal-fall var(--petal-duration, 3.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--petal-delay, 0s) forwards;
+}
+
+.gov-ribbon-band {
+  background: linear-gradient(
+    180deg,
+    #d97706 0%,
+    #ff9933 7%,
+    #ff9933 34%,
+    #fcfcfc 34%,
+    #f1f5f9 66%,
+    #138808 66%,
+    #138808 93%,
+    #b45309 100%
+  );
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.65),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes gov-scissors-snip {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.95) rotate(-18deg);
+  }
+  40% {
+    transform: translate3d(0, -4px, 0) scale(1.22) rotate(0deg);
+  }
+  70% {
+    transform: translate3d(0, -6px, 0) scale(1.3) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.85) rotate(22deg);
+  }
+}
+
+@keyframes gov-snip-burst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.gov-scissors-snip {
+  animation: gov-scissors-snip 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gov-snip-burst {
+  animation: gov-snip-burst 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gov-ceremony-petal,
+  .gov-scissors-snip,
+  .gov-snip-burst {
+    animation: none !important;
+    display: none;
+  }
+}
